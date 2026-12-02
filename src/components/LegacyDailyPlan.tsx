@@ -17,5 +17,14 @@ export function LegacyDailyPlan() {
   useEffect(() => { void hydrateTone(); void hydrateMastery(); }, [hydrateTone, hydrateMastery]);
   if (!profile) return <Link className="text-link" to="/diagnostic">入门测验（5 题）<ArrowRight size={16} /></Link>;
   const tasks = buildDailyPlan({ profile, scenarioProgress, dueReviews: cards.filter(card => new Date(card.due).getTime() <= Date.now()).length, toneAnswers: progress.totalAnswers, events, delayedChecks });
-  return <details className="legacy-plan"><summary><ListChecks size={19} /> 今日练习</summary><div>{tasks.map(task => <Link key={task.id} to={task.route}><div><strong>{task.title}</strong></div><span>{task.minutes} 分钟 <ArrowRight size={16} /></span></Link>)}{tasks.length === 0 && <p>今日练习已完成</p>}</div></details>;
+  return <details className="legacy-plan">
+    <summary><ListChecks size={19} /> 今日练习</summary>
+    <div>
+      {tasks.map(task => <Link key={task.id} to={task.route}>
+        <div><strong>{task.title}</strong><p>{task.reason}</p></div>
+        <span>{task.minutes} 分钟 <ArrowRight size={16} /></span>
+      </Link>)}
+      {tasks.length === 0 && <p>今日练习已完成</p>}
+    </div>
+  </details>;
 }

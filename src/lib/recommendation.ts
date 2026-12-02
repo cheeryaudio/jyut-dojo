@@ -32,7 +32,7 @@ const curriculumUnitById = new Map(curriculumStages.flatMap((stage) => stage.uni
 export const buildDailyPlan = ({ profile, scenarioProgress, dueReviews, toneAnswers, events = [], delayedChecks = [] }: DailyPlanInput): DailyTask[] => {
   const candidates: DailyTask[] = [];
   if (dueReviews > 0) {
-    candidates.push({ id: "due-review", kind: "review", title: "先清到期卡", mandarin: "复习到期内容", reason: `${dueReviews} 張卡而家最適合回想，先做可以減少遺忘。`, route: "/review", minutes: Math.min(10, Math.max(5, Math.ceil(dueReviews / 5))) });
+    candidates.push({ id: "due-review", kind: "review", title: "先清到期卡", mandarin: "复习到期内容", reason: `${dueReviews} 張卡而家最適合回想，先做可以減少遺忘。`, route: "/review?tab=legacy", minutes: Math.min(10, Math.max(5, Math.ceil(dueReviews / 5))) });
   }
   const dueDelayed = delayedChecks.find((check) => check.completedAt === undefined && new Date(check.due).getTime() <= Date.now());
   if (dueDelayed !== undefined) {
